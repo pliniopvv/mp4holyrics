@@ -1,5 +1,6 @@
 from pathlib import Path
-from setuptools import find_packages, setup
+
+from setuptools import setup
 
 BASE_DIR = Path(__file__).parent
 readme_path = BASE_DIR / "README.md"
@@ -12,8 +13,8 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     python_requires=">=3.9",
-    packages=find_packages(),
-    py_modules=["crop_video"],  # Use se crop_video.py estiver na raiz em vez de dentro de um pacote
+    package_dir={"": "src"},
+    py_modules=["main"],
     install_requires=[
         "moviepy>=1.0.3,<3.0",
         "pillow>=10.0.0",
@@ -21,7 +22,7 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "video-cropper=crop_video:main",
+            "video-cropper=main:main",
         ],
     },
     classifiers=[
@@ -30,4 +31,3 @@ setup(
         "Topic :: Multimedia :: Video",
     ],
 )
-
