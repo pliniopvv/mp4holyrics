@@ -8,7 +8,12 @@ Aplicativo desktop em Python para recortar vídeos em proporção fixa **4:1** e
 - **Recorte interativo com proporção fixa 4:1**, arrastando o mouse sobre o frame do vídeo.
 - **Preview de um frame do vídeo** para definir a área de corte com precisão.
 - **Processamento em lote**: lê automaticamente os vídeos da pasta `./videos`.
+- **Exibe apenas vídeos pendentes** na tela principal (os já processados ficam no log).
 - **Fila de exportação em segundo plano** (thread worker), permitindo selecionar o próximo vídeo enquanto os anteriores são salvos.
+- **Log persistente de processamentos** (`./videos/output/process_log.json`) com nome do arquivo, valores de recorte, resolução de referência, saída e data/hora.
+- **Navegação do log na tela principal** com botões **◀ Voltar / Próximo ▶**, exibindo o frame do vídeo e o retângulo de recorte salvo.
+- **Reprocessamento individual** do vídeo do log (botão na tela principal / menu).
+- **Remoção de item do log** para marcar um vídeo como pendente novamente.
 - **Compatibilidade com MoviePy 1.x e 2.x**.
 - **Escala proporcional das coordenadas** quando o vídeo processado tem resolução diferente da usada no preview.
 - **Exportação em MP4** (`libx264`/`aac`) para `./videos/output/`.
