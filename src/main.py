@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 import json
 import queue
+import shutil
 import threading
 import tkinter as tk
 from tkinter import messagebox
@@ -641,8 +642,30 @@ class InteractiveQueueCropApp:
         self._load_log_at(self.log_index)
 
 
+def check_ffmpeg() -> tuple[bool, str]:
+    """Verifica se o FFmpeg está disponível no PATH."""
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        return True, ffmpeg
+    return False, ""
+
+
 def main():
     root = tk.Tk()
+    root.withdraw()
+    ok, ffmpeg_path = check_ffmpeg()
+    if not ok:
+        messagebox.showerror(
+            "FFmpeg não encontrado",
+            "O FFmpeg não foi encontrado no sistema (PATH).\n\n"
+            "Instale o FFmpeg e tente novamente.\n"
+            "Windows: https://ffmpeg.org/download.html\n"
+            "Linux: sudo apt install ffmpeg",
+        )
+        root.destroy()
+        return
+
+    root.deiconify()
     InteractiveQueueCropApp(root)
     root.mainloop()
 
